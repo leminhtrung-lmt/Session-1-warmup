@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nutrition Vocabulary Drag & Drop</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.words, .definitions {
+    flex: 1;
+    min-width: 300px;
+}
+
+.word {
+    background: #ffffff;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 6px;
+    cursor: grab;
+    border: 1px solid #ccc;
+}
+
+.definition {
+    background: #e9ecef;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 6px;
+    border: 2px dashed #999;
+    min-height: 50px;
+}
+
+.correct {
+    background-color: #d4edda !important;
+    border-color: #28a745 !important;
+}
+
+.incorrect {
+    background-color: #f8d7da !important;
+    border-color: #dc3545 !important;
+}
+
+footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Nutrition Vocabulary – Drag & Drop Game</h1>
+<p style="text-align:center;">Drag the English term to the correct definition.</p>
+
+<div class="container">
+
+    <div class="words">
+        <h3>Vocabulary</h3>
+        <div class="word" draggable="true" id="nutrition">Nutrition</div>
+        <div class="word" draggable="true" id="balanced_diet">Balanced diet</div>
+        <div class="word" draggable="true" id="carbohydrates">Carbohydrates</div>
+        <div class="word" draggable="true" id="proteins">Proteins</div>
+        <div class="word" draggable="true" id="fats">Fats</div>
+        <div class="word" draggable="true" id="micronutrients">Micronutrients</div>
+        <div class="word" draggable="true" id="malnutrition">Malnutrition</div>
+        <div class="word" draggable="true" id="obesity">Obesity</div>
+    </div>
+
+    <div class="definitions">
+        <h3>Definitions</h3>
+
+        <div class="definition" data-match="nutrition">
+            The science that studies how food and nutrients affect health.
+        </div>
+
+        <div class="definition" data-match="balanced_diet">
+            Eating the right amounts of different foods to get all necessary nutrients.
+        </div>
+
+        <div class="definition" data-match="carbohydrates">
+            The body’s main source of energy, found in rice, bread, and fruits.
+        </div>
+
+        <div class="definition" data-match="proteins">
+            Nutrients that help build and repair muscles and body tissues.
+        </div>
+
+        <div class="definition" data-match="fats">
+            Nutrients that provide energy and help absorb vitamins.
+        </div>
+
+        <div class="definition" data-match="micronutrients">
+            Nutrients needed in small amounts, such as vitamins and minerals.
+        </div>
+
+        <div class="definition" data-match="malnutrition">
+            Poor health caused by too little or too much nutrition.
+        </div>
+
+        <div class="definition" data-match="obesity">
+            A condition of having too much body fat.
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    ESP – Nutrition | Drag & Drop Vocabulary Game
+</footer>
+
+<script>
+let draggedItem = null;
+
+document.querySelectorAll(".word").forEach(word => {
+    word.addEventListener("dragstart", function () {
+        draggedItem = this;
+    });
+});
+
+document.querySelectorAll(".definition").forEach(def => {
+    def.addEventListener("dragover", function (e) {
+        e.preventDefault();
+    });
+
+    def.addEventListener("drop", function () {
+        if (draggedItem.id === this.dataset.match) {
+            this.classList.add("correct");
+            this.textContent = this.textContent + " ✔ (" + draggedItem.textContent + ")";
+            draggedItem.remove();
+        } else {
+            this.classList.add("incorrect");
+            setTimeout(() => this.classList.remove("incorrect"), 800);
+        }
+    });
+});
+</script>
+
+</body>
+</html>
